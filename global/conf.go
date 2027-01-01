@@ -1,11 +1,13 @@
 package global
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
 	"os"
 	"reflect"
+	"strings"
 	"sync"
 
 	"github.com/gin-gonic/gin"
@@ -27,6 +29,9 @@ var (
 func init() {
 	f := file.Provider("conf/conf.yaml")
 	if err := k.Load(f, p); err != nil {
+		if errors.Is(err, os.ErrNotExist) && strings.HasSuffix(os.Args[0], ".test") {
+			return
+		}
 		log.Fatalln(err)
 	}
 	f.Watch(func(event interface{}, err error) {

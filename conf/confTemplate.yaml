@@ -50,3 +50,9 @@ senders:
     #   accessSecret: xxxx
     #   templateCode: SMS_123456789
     #   signName: xxxx
+  mattermostBot:
+    # - name: yourSenderName9
+    #   url: https://mattermost.example.com/hooks/xxxxxx
+    #   channel: town-square #可选，覆盖 webhook 默认频道
+    #   username: messenger #可选，自定义发送者名称
+    #   icon_url: https://example.com/icon.png #可选，自定义头像
